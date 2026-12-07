@@ -1,0 +1,3 @@
+Projet HelpDesk
+
+Ce projet aura pour but de pouvoir faire un CRUD (Créate, Read, Update, Delete) sur des tickets qui résumeront des problèmes informatiques qui résumeront : le nom et le détail du problème avec sa priorité, son statut ainsi que la date de sa création et toutes ces information seront attaché à un Utilisateur qui devra donc aussi posseder un CRUD, un Utilisateur quand à lui possèdera un nom, un prénom, qu'une adresse email ainsi qu'un rôle
