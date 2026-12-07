@@ -1,3 +1,8 @@
+<?php 
+
+
+?>
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -6,7 +11,11 @@
     <title>Document</title>
 </head>
 <header>
+    <h1>Sommaire</h1>
     <nav>
-        
+        <ul>
+            <li>Test1</li>
+            <li>Test2</li>
+        </ul>
     </nav>
 </header>
