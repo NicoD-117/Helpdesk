@@ -9,7 +9,7 @@ require_once __DIR__ . "/../src/services/helpdeskConfig.php";
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="css/style.css">   
+    <link rel="stylesheet" href="<?= BASE_URL ?>css/style.css">
     <title>Helpdesk</title>
 </head>
 <header>
@@ -19,6 +19,7 @@ require_once __DIR__ . "/../src/services/helpdeskConfig.php";
             <li><a href="<?= BASE_URL ?>index.php">Accueil</a></li>
             <li><a href="<?= BASE_URL ?>test/ticketTest.php">Ticket</a></li>
             <li><a href="<?= BASE_URL ?>test/ordinateurTest.php">Ordinateur</a></li>
+            <li><a href="<?= BASE_URL ?>test/utilisateurTest.php">Utilisateur</a></li>
         </ul>
     </nav>
 </header>

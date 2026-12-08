@@ -1,13 +1,15 @@
 <?php 
 
-class Ticket 
+class Ticket implements Identifiable
 {
-    private int $id;
-    private string $titre;
-    private string $description;
-    private string $priorite;
-    private string $statut;
-    private string $datecreation;
+    protected int $id;
+    protected string $titre;
+    protected string $description;
+    protected string $priorite;
+    protected string $statut;
+    protected string $datecreation;
+    //protected Utilisateur $createur;
+    private ?Technicien $technicienAssigne = null;
 
     public function __construct(
         int $id,
@@ -15,7 +17,9 @@ class Ticket
         string $description,
         string $priorite,
         //string $statut,
-        string $datecreation
+        string $datecreation,
+        //Utilisateur $createur
+        //?Technicien $technicienAssigne
 
     ) {
         $this->id = $id;
@@ -24,11 +28,13 @@ class Ticket
         $this->priorite = $priorite;
         $this->statut = "Ouvert";
         $this->datecreation = $datecreation;
+        //$this->createur = $createur;
+        //$this->technicienAssigne = $technicienAssigne;
     }
 
     // Getteurs
 
-    public function getId()
+    public function getId(): int
     {
         return $this->id;
 
@@ -58,6 +64,11 @@ class Ticket
         return $this->datecreation;
 
     }
+    /* public function getcreateur(): Utilisateur
+    {
+        return $this->createur;
+
+    } */
 
     // Setteurs
 
@@ -105,6 +116,8 @@ class Ticket
         echo "<td>" . htmlspecialchars($this->priorite) . "</td>";
         echo "<td>" . htmlspecialchars($this->statut) . "</td>";
         echo "<td>" . htmlspecialchars($this->datecreation) . "</td>";
+        //echo "<td>" . $this->getcreateur() . "</td>";
+        //echo "<td>" . $this->technicienAssigne . "</td>";
         echo "</tr>";
 
         echo "</table>";
@@ -154,6 +167,21 @@ class Ticket
     public function fermer(): void
     {
         $this->statut = "Fermer";
+    }
+
+    public function assignerA(Technicien $technicien)
+    {
+        $this->technicienAssigne = $technicien;
+    }
+
+    public function getTechnicienAssigne(): Technicien | null
+    {
+        return $this->technicienAssigne;
+    }
+
+    public function desattribuer(): void
+    {
+        $this->technicienAssigne = null;
     }
 }
 

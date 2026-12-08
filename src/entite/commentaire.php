@@ -1,0 +1,83 @@
+<?php 
+
+class Commentaire implements Identifiable
+{
+    protected int $id;
+    protected string $titre;
+    protected string $description;
+    protected string $datecreation;
+    protected Utilisateur $createur ;
+
+    public function __construct(
+        int $id,
+        string $titre,
+        string $description,
+        string $datecreation,
+        Utilisateur $createur
+
+    ) {
+        $this->id = $id;
+        $this->titre = $titre;
+        $this->description = $description;
+        $this->datecreation = $datecreation;
+        $this->createur = $createur;
+    }
+
+    // Getteurs
+
+    public function getId(): int
+    {
+        return $this->id;
+
+    }
+    public function getTitre()
+    {
+        return $this->titre;
+
+    }
+    public function getDescription()
+    {
+        return $this->description;
+
+    }
+    public function getdateCreation()
+    {
+        return $this->datecreation;
+
+    }
+    public function getcreateur(): Utilisateur
+    {
+        return $this->createur;
+
+    }
+
+    // Setteurs
+
+
+    public function afficheCommentaire(): void
+    {
+        /* echo $this->id . "<br>";
+        echo $this->titre . "<br>";
+        echo $this->description . "<br>";
+        echo $this->priorite . "<br>";
+        echo $this->statut . "<br>";
+        echo $this->datecreation . "<br>";
+        echo "----------------------------- <br>"; */
+        echo "<table class='table-tickets'>";
+
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($this->id) . "</td>";
+        echo "<td>" . htmlspecialchars($this->titre) . "</td>";
+        echo "<td>" . htmlspecialchars($this->description) . "</td>";
+        echo "<td>" . htmlspecialchars($this->datecreation) . "</td>";
+        //echo "<td>" . $this->getcreateur() . "</td>";
+        echo "</tr>";
+
+        echo "</table>";
+    }
+
+
+    
+}
+
+?>
