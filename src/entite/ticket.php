@@ -1,6 +1,6 @@
 <?php 
 
-class Ticket implements Identifiable
+class Ticket implements NotifiableInterface
 {
     protected int $id;
     protected string $titre;
@@ -71,6 +71,10 @@ class Ticket implements Identifiable
     {
         return $this->createur;
 
+    }
+    public function getNotificationMessage (): string
+    {
+        return "Le ticket #" . $this->getId() . " \"" . $this->getTitre() . "\" est actuellement " . $this->getStatut();
     }
 
     // Setteurs

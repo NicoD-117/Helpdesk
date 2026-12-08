@@ -1,5 +1,6 @@
 <?php 
 
+require_once __DIR__ . "/../src/contrat/interfaceNotifiable.php";
 require_once __DIR__ . "/../src/contrat/interfaceAssignable.php";
 require_once __DIR__ . "/../src/entite/ticket.php";
 require_once __DIR__ . "/../src/entite/utilisateur.php";
@@ -105,6 +106,7 @@ require_once __DIR__ . "/../templates/header.php";
         echo "Commentaire 2 : ";
         var_dump($ticket1->getCommentaires());
         echo " <br> ---------------------- <br>";
+        echo $ticket1->getNotificationMessage();
 
 
 
