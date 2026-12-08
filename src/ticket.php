@@ -89,20 +89,30 @@ class Ticket
 
     public function afficheTicket(): void
     {
-        echo $this->id . "<br>";
+        /* echo $this->id . "<br>";
         echo $this->titre . "<br>";
         echo $this->description . "<br>";
         echo $this->priorite . "<br>";
         echo $this->statut . "<br>";
         echo $this->datecreation . "<br>";
-        echo "----------------------------- <br>";
+        echo "----------------------------- <br>"; */
+        echo "<table class='table-tickets'>";
+
+        echo "<tr>";
+        echo "<td>" . htmlspecialchars($this->id) . "</td>";
+        echo "<td>" . htmlspecialchars($this->titre) . "</td>";
+        echo "<td>" . htmlspecialchars($this->description) . "</td>";
+        echo "<td>" . htmlspecialchars($this->priorite) . "</td>";
+        echo "<td>" . htmlspecialchars($this->statut) . "</td>";
+        echo "<td>" . htmlspecialchars($this->datecreation) . "</td>";
+        echo "</tr>";
+
+        echo "</table>";
     }
 
     public function changerTitre(string $newTitre): void
     {
-        if (!$newTitre) {
-            $this->titre = $newTitre;
-        }
+        $this->titre = $newTitre;
     }
 
     public function changerPriorite(string $newPriorite): void
