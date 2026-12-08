@@ -1,8 +1,8 @@
 <?php 
 
-require_once __DIR__ . "/src/ordinateur.php";
+require_once __DIR__ . "/../src/ordinateur.php";
 
-require_once __DIR__ . "/templates/header.php";
+require_once __DIR__ . "/../templates/header.php";
 
 ?>
 
@@ -34,6 +34,6 @@ require_once __DIR__ . "/templates/header.php";
 
 <?php  
 
-require_once __DIR__ . "/templates/footer.php";
+require_once __DIR__ . "/../templates/footer.php";
 
 ?>
