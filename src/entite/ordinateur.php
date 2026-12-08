@@ -86,11 +86,11 @@ class Ordinateur
         echo "<table class='table-tickets'>";
 
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($this->id) . "</td>";
-        echo "<td>" . htmlspecialchars($this->marque) . "</td>";
-        echo "<td>" . htmlspecialchars($this->modele) . "</td>";
-        echo "<td>" . htmlspecialchars($this->fonctionne) . "</td>";
-        echo "<td>" . htmlspecialchars($this->dateachat) . "</td>";
+        echo "<td>" . htmlspecialchars($this->id) . " || </td>";
+        echo "<td>" . htmlspecialchars($this->marque) . " || </td>";
+        echo "<td>" . htmlspecialchars($this->modele) . " || </td>";
+        echo "<td>" . htmlspecialchars($this->fonctionne) . " || </td>";
+        echo "<td>" . htmlspecialchars($this->dateachat) . " || </td>";
         echo "</tr>";
 
         echo "</table>";
@@ -101,9 +101,14 @@ class Ordinateur
         $this->marque = $newmarque;
     }
 
-    public function estOperationnel():bool
+    public function estOperationnel($priorite):string
     {
-        return $this->fonctionne;
+        if ($this->fonctionne == true)
+        {
+            return "L'ordinateur est opérationnel";
+        } else {
+            return "L'ordinateur n'est pas opérationnel";
+        };
     }
 
     public function horsService()

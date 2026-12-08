@@ -1,6 +1,6 @@
 <?php 
 
-require_once __DIR__ . "/../src/ordinateur.php";
+require_once __DIR__ . "/../src/entite/ordinateur.php";
 
 require_once __DIR__ . "/../templates/header.php";
 
@@ -24,7 +24,7 @@ require_once __DIR__ . "/../templates/header.php";
 
         $ordinateur1->afficheOrdinateur();
         $ordinateur2->afficheOrdinateur();
-        $ordinateur1->estOperationnel();
+        //$ordinateur1->estOperationnel();
         $ordinateur2->horsService();
         $ordinateur1->afficheOrdinateur();
         $ordinateur2->afficheOrdinateur();
