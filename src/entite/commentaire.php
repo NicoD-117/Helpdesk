@@ -6,21 +6,21 @@ class Commentaire implements Identifiable
     protected string $titre;
     protected string $description;
     protected string $datecreation;
-    protected Utilisateur $createur ;
+    //protected Utilisateur $createur ;
 
     public function __construct(
         int $id,
         string $titre,
         string $description,
         string $datecreation,
-        Utilisateur $createur
+        //Utilisateur $createur
 
     ) {
         $this->id = $id;
         $this->titre = $titre;
         $this->description = $description;
         $this->datecreation = $datecreation;
-        $this->createur = $createur;
+        //$this->createur = $createur;
     }
 
     // Getteurs
@@ -45,11 +45,11 @@ class Commentaire implements Identifiable
         return $this->datecreation;
 
     }
-    public function getcreateur(): Utilisateur
+    /* public function getcreateur(): Utilisateur
     {
         return $this->createur;
 
-    }
+    } */
 
     // Setteurs
 

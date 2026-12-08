@@ -17,6 +17,7 @@ require_once __DIR__ . "/../src/services/helpdeskConfig.php";
     <nav>
         <ul>
             <li><a href="<?= BASE_URL ?>index.php">Accueil</a></li>
+            <li><a href="<?= BASE_URL ?>exemples/demo.php">Démo</a></li>
             <li><a href="<?= BASE_URL ?>test/ticketTest.php">Ticket</a></li>
             <li><a href="<?= BASE_URL ?>test/ordinateurTest.php">Ordinateur</a></li>
             <li><a href="<?= BASE_URL ?>test/utilisateurTest.php">Utilisateur</a></li>

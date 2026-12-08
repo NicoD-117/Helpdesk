@@ -10,6 +10,7 @@ class Ticket implements Identifiable
     protected string $datecreation;
     //protected Utilisateur $createur;
     private ?Technicien $technicienAssigne = null;
+    private array $listeCommentaires = [];
 
     public function __construct(
         int $id,
@@ -182,6 +183,16 @@ class Ticket implements Identifiable
     public function desattribuer(): void
     {
         $this->technicienAssigne = null;
+    }
+
+    public function ajoutCommentaire(Commentaire $commentaire): void
+    {
+        array_push($this->listeCommentaires, $commentaire);
+    }
+
+    public function getCommentaires(): array
+    {
+        return $this->listeCommentaires;
     }
 }
 
