@@ -15,8 +15,8 @@
     <h1>Sommaire</h1>
     <nav>
         <ul>
-            <li>Test1</li>
-            <li>Test2</li>
+            <li><a href="index.php">Accueil</a></li>
+            <li><a href="test/test-ordinateur.php">Ordinateur</a></li>
         </ul>
     </nav>
 </header>

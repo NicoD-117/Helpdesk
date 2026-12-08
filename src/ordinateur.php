@@ -12,14 +12,14 @@ class Ordinateur
         int $id,
         string $marque,
         string $modele,
-        bool $fonctionne,
+        //bool $fonctionne,
         string $dateachat
 
     ) {
         $this->id = $id;
         $this->marque = $marque;
         $this->modele = $modele;
-        $this->fonctionne = $fonctionne;
+        $this->fonctionne = true;
         $this->dateachat = $dateachat;
     }
 
@@ -75,7 +75,7 @@ class Ordinateur
     }
 
 
-    public function afficheOrdianteur(): void
+    public function afficheOrdinateur(): void
     {
         /* echo $this->id . "<br>";
         echo $this->marque . "<br>";
@@ -101,14 +101,14 @@ class Ordinateur
         $this->marque = $newmarque;
     }
 
-    public function estOperationnel(bool $id):bool
+    public function estOperationnel():bool
     {
         return $this->fonctionne;
     }
 
     public function horsService()
     {
-        
+        $this->fonctionne == false;
     }
 }
 ?>

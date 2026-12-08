@@ -15,3 +15,6 @@ Utilisateur :
     Un prénom |
     Un email  |
     Un rôle pour savoir ce qu'il pourra faire ou non sur le site
+
+Ordinateur :
+    
