@@ -10,6 +10,11 @@ require_once __DIR__ . "/../src/entite/commentaire.php";
 
 require_once __DIR__ . "/../templates/header.php";
 
+function displayNotification(NotifiableInterface $item): void
+{
+    echo $item->getNotificationMessage() . "<br>";
+}
+
 ?>
 
 <main>
@@ -64,16 +69,32 @@ require_once __DIR__ . "/../templates/header.php";
             "1",
             "Test1",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
-            "04/12/2026"
+            "04/12/2026",
+            $ticket1
         );
 
         $commentaire2 = new Commentaire(
             "2",
             "Test2",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
-            "15/11/2026"
+            "15/11/2026",
+            $ticket3
         );
 
+        $items = [
+            $ticket1,
+            $ticket2,
+            $ticket3,
+            $commentaire1,
+            $commentaire2
+        ];
+
+        echo " Début foreach : <br>";
+        foreach ($items as $item) {
+            displayNotification($item);
+        }
+
+        echo " <br> ---------------------- <br>";
         $ticket1->afficheTicket();
         $ticket2->afficheTicket();
         $ticket3->afficheTicket();
@@ -107,6 +128,10 @@ require_once __DIR__ . "/../templates/header.php";
         var_dump($ticket1->getCommentaires());
         echo " <br> ---------------------- <br>";
         echo $ticket1->getNotificationMessage();
+        echo " <br> ---------------------- <br>";
+        displayNotification($ticket1);
+        echo " <br> ---------------------- <br>";
+        displayNotification($commentaire2);
 
 
 

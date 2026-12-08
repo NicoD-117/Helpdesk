@@ -2,7 +2,7 @@
 
 interface NotifiableInterface
 {
-    public function getNotificationMessage (): string ;
+    public function getNotificationMessage(): string ;
 }
 
 ?>
