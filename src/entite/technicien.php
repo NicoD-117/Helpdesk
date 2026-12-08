@@ -5,7 +5,7 @@ class Technicien extends Utilisateur
     private string $specialite ;
 
     public function __construct (
-        string $id ,
+        int $id ,
         string $nom ,
         string $prenom ,
         string $email ,
@@ -25,13 +25,10 @@ class Technicien extends Utilisateur
     {
         return "technicien";
     }
-    
+
     public function getSpecialite (): string
     {
         return $this -> specialite ;
     }
-
-
-
 }
 ?>

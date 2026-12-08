@@ -11,7 +11,7 @@ require_once __DIR__ . "/../templates/header.php";
 <main>
     <?php 
 
-        $utilisateur1 = new Utilisateur(
+        $utilisateur1 = new Client(
             "1",
             "Martin",
             "Jean", 

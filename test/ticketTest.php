@@ -12,14 +12,19 @@ require_once __DIR__ . "/../templates/header.php";
 
 <main>
     <?php 
+        $utilisateur1 = new Client(
+            "1",
+            "Martin",
+            "Jean", 
+            "martin@jean.fr"
+        );
         $ticket1 = new Ticket(
             "1",
             "Ordinateur ne démarre plus",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
             "haute",
             "10/05/2025",
-            //$this->createur
-
+            $utilisateur1
         );
 
         $ticket2 = new Ticket(
@@ -28,8 +33,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
             "normale",
             "10/11/2026",
-            //$this->createur
-
+            $utilisateur1
         );
 
         $ticket3 = new Ticket(
@@ -38,8 +42,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
             "critique",
             "05/12/2026",
-            //$this->createur
-
+            $utilisateur1
         );
 
         $ticket1->afficheTicket();

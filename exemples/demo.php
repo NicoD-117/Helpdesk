@@ -4,6 +4,7 @@ require_once __DIR__ . "/../src/contrat/interfaceAssignable.php";
 require_once __DIR__ . "/../src/entite/ticket.php";
 require_once __DIR__ . "/../src/entite/utilisateur.php";
 require_once __DIR__ . "/../src/entite/technicien.php";
+require_once __DIR__ . "/../src/entite/client.php";
 require_once __DIR__ . "/../src/entite/commentaire.php";
 
 require_once __DIR__ . "/../templates/header.php";
@@ -13,7 +14,7 @@ require_once __DIR__ . "/../templates/header.php";
 <main>
     <?php 
 
-        $utilisateur1 = new Utilisateur(
+        $client1 = new Client(
             "1",
             "Martin",
             "Jean", 
@@ -26,7 +27,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "haute",
             "10/05/2025",
-            $utilisateur1
+            $client1
 
         );
 
@@ -36,7 +37,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "normale",
             "10/11/2026",
-            $utilisateur1
+            $client1
 
         );
 
@@ -46,7 +47,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "critique",
             "05/12/2026",
-            $utilisateur1
+            $client1
 
         );
 
@@ -82,6 +83,7 @@ require_once __DIR__ . "/../templates/header.php";
         $ticket2->afficheTicket();
         $ticket3->afficheTicket();
         echo $ticket1->getTitre();
+        $client1->afficheUtilisateur();
         $technicien1->afficheUtilisateur();
         echo " <br> ---------------------- <br>";
         var_dump($ticket1->getTechnicienAssigne());
@@ -103,6 +105,7 @@ require_once __DIR__ . "/../templates/header.php";
         echo "Commentaire 2 : ";
         var_dump($ticket1->getCommentaires());
         echo " <br> ---------------------- <br>";
+
 
 
     ?>

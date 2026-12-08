@@ -1,27 +1,24 @@
 <?php 
 
-class Utilisateur
+abstract class Utilisateur 
 {
 
     protected int $id;
     protected string $nom;
     protected string $prenom;
     protected string $email;
-    protected string $role;
 
     public function __construct(
 
         int $id,
         string $nom,
         string $prenom,
-        string $email,
-        //string $role
+        string $email
     ) {
         $this->id = $id;
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
-        $this->role = "surface";
     }
 
     // GETTEURS
@@ -31,26 +28,28 @@ class Utilisateur
         return $this->id;
 
     }
-    public function getNom()
+    public function getNom(): string
     {
         return $this->nom;
 
     }
-    public function getPrenom()
+    public function getPrenom(): string
     {
         return $this->prenom;
 
     }
-    public function getEmail()
+    public function getNomComplet(): string
+    {
+        return $this -> prenom . " " . $this -> nom ;
+
+    }
+    public function getEmail(): string
     {
         return $this->email;
 
     }
-    public function getRole()
-    {
-        return $this->role;
 
-    }
+    abstract public function getRole(): string;
 
     // SETTEURS
 
@@ -64,16 +63,16 @@ class Utilisateur
         echo "<td>" . htmlspecialchars($this->nom) . "</td>";
         echo "<td>" . htmlspecialchars($this->prenom) . "</td>";
         echo "<td>" . htmlspecialchars($this->email) . "</td>";
-        echo "<td>" . htmlspecialchars($this->role) . "</td>";
+        echo "<td>" . htmlspecialchars($this->getRole()) . "</td>";
         echo "</tr>";
 
         echo "</table>";
     }
 
-    public function changerRole(string $newRole): void
+    /* public function changerRole(string $newRole): void
     {
         $rolesAutorise = [
-            "collaborateur",
+            "client",
             "technicien",
             "admin"
             ];
@@ -86,7 +85,7 @@ class Utilisateur
             }
 
         $this->role = $newRole;
-    }
+    } */
 
     
 }
