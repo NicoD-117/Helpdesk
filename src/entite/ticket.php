@@ -8,7 +8,7 @@ class Ticket implements Identifiable
     protected string $priorite;
     protected string $statut;
     protected string $datecreation;
-    //protected Utilisateur $createur;
+    private Utilisateur $createur;
     private ?Technicien $technicienAssigne = null;
     private array $listeCommentaires = [];
 
@@ -19,8 +19,7 @@ class Ticket implements Identifiable
         string $priorite,
         //string $statut,
         string $datecreation,
-        //Utilisateur $createur
-        //?Technicien $technicienAssigne
+        Utilisateur $createur
 
     ) {
         $this->id = $id;
@@ -29,8 +28,7 @@ class Ticket implements Identifiable
         $this->priorite = $priorite;
         $this->statut = "Ouvert";
         $this->datecreation = $datecreation;
-        //$this->createur = $createur;
-        //$this->technicienAssigne = $technicienAssigne;
+        $this->createur = $createur;
     }
 
     // Getteurs
@@ -65,11 +63,15 @@ class Ticket implements Identifiable
         return $this->datecreation;
 
     }
-    /* public function getcreateur(): Utilisateur
+    public function getTechnicienAssigne(): Technicien | null
+    {
+        return $this->technicienAssigne;
+    }
+    public function getCreateur(): Utilisateur
     {
         return $this->createur;
 
-    } */
+    }
 
     // Setteurs
 
@@ -99,7 +101,7 @@ class Ticket implements Identifiable
     }
 
 
-    public function afficheTicket(): void
+    public function afficheTicket(): void 
     {
         /* echo $this->id . "<br>";
         echo $this->titre . "<br>";
@@ -117,8 +119,12 @@ class Ticket implements Identifiable
         echo "<td>" . htmlspecialchars($this->priorite) . "</td>";
         echo "<td>" . htmlspecialchars($this->statut) . "</td>";
         echo "<td>" . htmlspecialchars($this->datecreation) . "</td>";
-        //echo "<td>" . $this->getcreateur() . "</td>";
-        //echo "<td>" . $this->technicienAssigne . "</td>";
+        echo "<td>" . htmlspecialchars($this->createur->getNom()) . "</td>";
+        if (isset($this->technicienAssigne)) {
+            echo "<td>" . htmlspecialchars($this->technicienAssigne->getNom()) . "</td>";
+        } else {
+            echo "<td> Technicien non assigné </td>";
+        }
         echo "</tr>";
 
         echo "</table>";
@@ -173,11 +179,6 @@ class Ticket implements Identifiable
     public function assignerA(Technicien $technicien)
     {
         $this->technicienAssigne = $technicien;
-    }
-
-    public function getTechnicienAssigne(): Technicien | null
-    {
-        return $this->technicienAssigne;
     }
 
     public function desattribuer(): void

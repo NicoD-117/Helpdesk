@@ -24,7 +24,7 @@
 }
 
 .table-tickets td:nth-child(3) {
-    width: 35%;
+    width: 30%;
 }
 
 .table-tickets td:nth-child(4) {
@@ -32,9 +32,17 @@
 }
 
 .table-tickets td:nth-child(5) {
-    width: 15%;
+    width: 10%;
 }
 
 .table-tickets td:nth-child(6) {
-    width: 20%;
+    width: 10%;
+}
+
+.table-tickets td:nth-child(7) {
+    width: 10%;
+}
+
+.table-tickets td:nth-child(8) {
+    width: 10%;
 }

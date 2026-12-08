@@ -12,33 +12,41 @@ require_once __DIR__ . "/../templates/header.php";
 
 <main>
     <?php 
+
+        $utilisateur1 = new Utilisateur(
+            "1",
+            "Martin",
+            "Jean", 
+            "martin@jean.fr"
+        );
+
         $ticket1 = new Ticket(
             "1",
             "Ordinateur ne démarre plus",
-            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "haute",
             "10/05/2025",
-            //$this->createur
+            $utilisateur1
 
         );
 
         $ticket2 = new Ticket(
             "2",
             "Problème de connexion Wi-Fi",
-            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "normale",
             "10/11/2026",
-            //$this->createur
+            $utilisateur1
 
         );
 
         $ticket3 = new Ticket(
             "3",
             "Accès à la messagerie impossible",
-            "Lorem ipsum dolor sit amet consectetur adipisicing elit. Nemo, velit quasi earum rerum dignissimos blanditiis officia iusto animi repudiandae, molestias nulla? Delectus, sint iure! Harum, nam? Nam atque tempore quis? ", 
+            "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "critique",
             "05/12/2026",
-            //$this->createur
+            $utilisateur1
 
         );
 
@@ -47,7 +55,7 @@ require_once __DIR__ . "/../templates/header.php";
             "Dupont",
             "Valentin", 
             "dupont@valentin.fr",
-            "Surface"
+            "Ménage"
         );
 
         $commentaire1 = new Commentaire(
@@ -79,7 +87,7 @@ require_once __DIR__ . "/../templates/header.php";
         var_dump($ticket1->getTechnicienAssigne());
         $ticket1->assignerA($technicien1);
         echo " <br> ---------------------- <br>";
-        var_dump($ticket1->getTechnicienAssigne());
+        $ticket1->afficheTicket();
         echo " <br> ---------------------- <br>";
         $ticket1->desattribuer();
         var_dump($ticket1->getTechnicienAssigne());
