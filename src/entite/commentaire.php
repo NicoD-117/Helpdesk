@@ -1,11 +1,13 @@
 <?php 
 
-class Commentaire implements Identifiable
+class Commentaire implements NotifiableInterface
+
 {
     protected int $id;
     protected string $titre;
     protected string $description;
     protected string $datecreation;
+    private Ticket $ticket;
     //protected Utilisateur $createur ;
 
     public function __construct(
@@ -13,6 +15,7 @@ class Commentaire implements Identifiable
         string $titre,
         string $description,
         string $datecreation,
+        Ticket $ticket
         //Utilisateur $createur
 
     ) {
@@ -20,6 +23,7 @@ class Commentaire implements Identifiable
         $this->titre = $titre;
         $this->description = $description;
         $this->datecreation = $datecreation;
+        $this->ticket = $ticket;
         //$this->createur = $createur;
     }
 
@@ -44,6 +48,15 @@ class Commentaire implements Identifiable
     {
         return $this->datecreation;
 
+    }
+    public function getTicket(): Ticket
+    {
+        return $this->ticket;
+
+    }
+    public function getNotificationMessage (): string
+    {
+        return "Un nouveau commentaire \"" . $this->getTitre() . "\" a été ajouté au ticket #" . $this->getTicket()->getId() . ".";
     }
     /* public function getcreateur(): Utilisateur
     {

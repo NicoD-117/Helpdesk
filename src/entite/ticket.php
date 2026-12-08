@@ -70,7 +70,6 @@ class Ticket implements NotifiableInterface
     public function getCreateur(): Utilisateur
     {
         return $this->createur;
-
     }
     public function getNotificationMessage (): string
     {
