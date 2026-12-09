@@ -1,5 +1,7 @@
 <?php 
 
+namespace App\entite;
+
 abstract class Utilisateur 
 {
 

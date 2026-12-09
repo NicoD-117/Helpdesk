@@ -1,16 +1,14 @@
 <?php 
-
-require_once __DIR__ . "/../src/contrat/interfaceNotifiable.php";
-require_once __DIR__ . "/../src/contrat/interfaceAssignable.php";
-require_once __DIR__ . "/../src/entite/ticket.php";
-require_once __DIR__ . "/../src/entite/utilisateur.php";
-require_once __DIR__ . "/../src/entite/technicien.php";
-require_once __DIR__ . "/../src/entite/client.php";
-require_once __DIR__ . "/../src/entite/commentaire.php";
-
+require_once __DIR__ . "/../vendor/autoload.php";
 require_once __DIR__ . "/../templates/header.php";
 
-function displayNotification(NotifiableInterface $item): void
+use App\entite\Client;
+use App\entite\Ticket;
+use App\entite\Technicien;
+use App\entite\Commentaire;
+use App\contrat\interfaceNotifiable;
+
+function displayNotification(interfaceNotifiable $item): void
 {
     echo $item->getNotificationMessage() . "<br>";
 }

@@ -1,5 +1,7 @@
 <?php
 
+namespace App\entite;
+
 class Technicien extends Utilisateur
 {
     private string $specialite ;

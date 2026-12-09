@@ -1,6 +1,6 @@
 <?php 
 
-require_once __DIR__ . "/../src/services/helpdeskConfig.php";
+require_once __DIR__ . "/../src/config/helpdeskConfig.php";
 
 ?>
 

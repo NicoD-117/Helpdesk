@@ -1,6 +1,10 @@
 <?php 
 
-class Commentaire implements NotifiableInterface
+namespace App\entite;
+
+use App\contrat\interfaceNotifiable;
+
+class Commentaire implements interfaceNotifiable
 
 {
     protected int $id;

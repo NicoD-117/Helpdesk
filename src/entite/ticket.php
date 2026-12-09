@@ -1,6 +1,11 @@
 <?php 
 
-class Ticket implements NotifiableInterface
+namespace App\entite;
+
+use InvalidArgumentException;
+use App\contrat\interfaceNotifiable;
+
+class Ticket implements interfaceNotifiable
 {
     protected int $id;
     protected string $titre;

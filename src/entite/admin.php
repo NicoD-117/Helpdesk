@@ -1,5 +1,8 @@
 <?php
 
+namespace App\entite;
+
+
 class Administrator extends Utilisateur
 {
     public function getRole (): string
