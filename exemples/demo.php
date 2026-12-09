@@ -7,6 +7,8 @@ use App\entite\Ticket;
 use App\entite\Technicien;
 use App\entite\Commentaire;
 use App\contrat\interfaceNotifiable;
+use App\depot\depotTicketInterface;
+use App\depot\depotTicketMemoire;
 
 function displayNotification(interfaceNotifiable $item): void
 {
@@ -130,8 +132,33 @@ function displayNotification(interfaceNotifiable $item): void
         displayNotification($ticket1);
         echo " <br> ---------------------- <br>";
         displayNotification($commentaire2);
-
-
+        
+        echo " <br> ---------------------- <br>";
+        $depot1 = new DepotTicketMemoire();
+        $depot1->save($ticket1);
+        echo "depot 1 : avec ticket 1 <br>";
+        echo "<pre>";
+        print_r($depot1->findById(1));
+        echo "</pre>";
+        $depot1->save($ticket2);
+        $depot1->save($ticket3);
+        echo "depot 1 : avec ticket 1 + 2 + 3 <br>";
+        echo "<pre>";
+        print_r($depot1->findAll());
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "depot 1 : avec ticket inexistant <br>";
+        var_dump($depot1->findById(5));
+        echo " <br> ---------------------- <br>";
+        echo "depot 1 : suppression ticket 3 <br>";
+        $depot1->delete(3);
+        echo "<pre>";
+        print_r($depot1->findAll());
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "depot 1 : suppression ticket inexistant <br>";
+        var_dump($depot1->delete(3));        
+        echo " <br> ---------------------- <br>";
 
     ?>
 </main>

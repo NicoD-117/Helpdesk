@@ -3,7 +3,7 @@
 namespace App\entite;
 
 
-class Administrator extends Utilisateur
+class Administrateur extends Utilisateur
 {
     public function getRole (): string
     {
