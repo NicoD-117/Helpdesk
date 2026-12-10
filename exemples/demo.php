@@ -9,6 +9,7 @@ use App\entite\Commentaire;
 use App\contrat\interfaceNotifiable;
 use App\depot\depotTicketInterface;
 use App\depot\depotTicketMemoire;
+use App\services\TicketService;
 
 function displayNotification(interfaceNotifiable $item): void
 {
@@ -157,8 +158,49 @@ function displayNotification(interfaceNotifiable $item): void
         echo "</pre>";
         echo " <br> ---------------------- <br>";
         echo "depot 1 : suppression ticket inexistant <br>";
-        var_dump($depot1->delete(3));        
+        var_dump($depot1->delete(3));
+        
         echo " <br> ---------------------- <br>";
+        echo "depot 2 : création ticket avec ticketService <br>";
+        $depot2 = new DepotTicketMemoire();
+        $serviceTest = new TicketService($depot2);
+
+        $ticket4 = $serviceTest->creerTicket(
+            "Problème 4",
+            "Blablablablabalblablablablabbalbla",
+            "normale",
+            $client1
+        );
+        //$depot2->save($ticket4);
+        echo "<pre>";
+        print_r($serviceTest->getTicket(1));
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "depot 2 : ajout de ticket + getAll <br>";
+        $depot2->save($ticket2);
+        $depot2->save($ticket3);
+        echo "<pre>";
+        print_r($serviceTest->getAllTickets());
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "depot 2 : fermer ticket <br>";
+        $serviceTest->closeTicket(2);
+        echo "<pre>";
+        print_r($serviceTest->getAllTickets());
+        echo "</pre>";
+        //$serviceTest->closeTicket(2);
+        echo " <br> ---------------------- <br>";
+        echo "depot 2 : supprimer ticket <br>";
+        $serviceTest->deleteTicket(3);
+        echo "<pre>";
+        print_r($serviceTest->getAllTickets());
+        echo "</pre>";
+        //$serviceTest->deleteTicket(3);
+        
+        
+        
+
+
 
     ?>
 </main>

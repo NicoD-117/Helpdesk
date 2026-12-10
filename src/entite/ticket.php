@@ -167,7 +167,7 @@ class Ticket implements interfaceNotifiable
         $statutAutorise = [
             "Ouvert",
             "En_cours",
-            "Fermer"
+            "Fermé"
             ];
 
             if (! in_array ( $newStatut , $statutAutorise , true )) {
@@ -181,7 +181,7 @@ class Ticket implements interfaceNotifiable
 
     public function fermer(): void
     {
-        $this->statut = "Fermer";
+        $this->statut = "Fermé";
     }
 
     public function assignerA(Technicien $technicien)
