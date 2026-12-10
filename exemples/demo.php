@@ -10,6 +10,9 @@ use App\contrat\interfaceNotifiable;
 use App\depot\depotTicketInterface;
 use App\depot\depotTicketMemoire;
 use App\services\TicketService;
+use App\controleurs\TicketControleur;
+use App\exceptions\TicketAlreadyClosedException;
+use App\exceptions\TicketNotFoundException;
 
 function displayNotification(interfaceNotifiable $item): void
 {
@@ -196,6 +199,43 @@ function displayNotification(interfaceNotifiable $item): void
         print_r($serviceTest->getAllTickets());
         echo "</pre>";
         //$serviceTest->deleteTicket(3);
+        echo " <br> ---------------------- <br>";
+        echo "Test controleur : index <br>";
+
+        /* $depot3 = new DepotTicketMemoire();
+        $serviceTest2 = new TicketService($depot3); */
+        $controleur = new TicketControleur($serviceTest);
+        echo "<pre>";
+        print_r($controleur->index());
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "Test controleur : afficherDetail <br>";
+        try {
+            echo "<pre>";
+            //print_r($controleur->afficherDetail(1));
+            print_r($controleur->afficherDetail(999));
+            echo "</pre>";
+        } catch (TicketNotFoundException $e) {
+            echo $e->getMessage();
+        }
+        echo " <br> ---------------------- <br>";
+        echo "Test controleur : créer ticket <br>";
+        $controleur->creerTicket(
+            "ticket 5",
+            "wdnkjsdtwngjwrwdgtdgg",
+            "haute",
+            $client1
+        );
+        echo "<pre>";
+        print_r($controleur->index());
+        echo "</pre>";
+        echo " <br> ---------------------- <br>";
+        echo "Test controleur : fermer ticket <br>";
+        $controleur->fermerTicket(2);
+        echo "<pre>";
+        print_r($controleur->index());
+        echo "</pre>";
+        
         
         
         

@@ -6,7 +6,8 @@ use App\depot\depotTicketInterface;
 use App\entite\Ticket;
 use App\entite\Client;
 use InvalidArgumentException;
-use RuntimeException;
+use App\exceptions\TicketNotFoundException;
+use App\exceptions\TicketAlreadyClosedException;
 
 class TicketService
 {
@@ -59,7 +60,7 @@ class TicketService
 
         if($idValide === null)
         {
-            throw new RuntimeException ( // L'identifiant est acceptable, mais le ticket correspondant n'existe pas
+            throw new TicketNotFoundException (
             " Identifiant inexistant "
             );
         }
@@ -77,7 +78,7 @@ class TicketService
 
         if($ticket->getStatut() === "Fermé")
         {
-            throw new RuntimeException (
+            throw new TicketAlreadyClosedException (
             " Ticket déjà fermé "
             );
         }
@@ -91,7 +92,7 @@ class TicketService
 
         if($verifDelete === false)
         {
-            throw new RuntimeException (
+            throw new TicketNotFoundException (
             " Ticket introuvable"
             );
         }
