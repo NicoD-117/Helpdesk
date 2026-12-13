@@ -1,29 +1,33 @@
-<?php 
 
-namespace App\depot;
+<?php
+
+//namespace App\depot;
 
 use App\entite\Ticket;
 use InvalidArgumentException;
 
-
-class DepotTicketMemoire implements depotTicketInterface
+class DepotTicketMemoire
 {
-
     private array $tickets = [];
+    private int $prochainId = 1;
 
-    public function save ( Ticket $ticket ): Ticket
+    public function save(Ticket $ticket): Ticket
     {
+        if ($ticket->getId() === null) {
+            $ticket->setId($this->prochainId++);
+        }
+
         $this->tickets[$ticket->getId()] = $ticket;
+
         return $ticket;
     }
 
-    public function findById(int $id): ? Ticket
+    public function findById(int $id): ?Ticket
     {
-        if ( $id <= 0 ) {
-            throw new InvalidArgumentException ( // L'identifiant transmis ne respecte pas les règles (par exemple 0 ou -5)
-                " Identifiant invalide "
-            );
+        if ($id <= 0) {
+            throw new InvalidArgumentException("Identifiant invalide.");
         }
+
         return $this->tickets[$id] ?? null;
     }
 
@@ -34,15 +38,13 @@ class DepotTicketMemoire implements depotTicketInterface
 
     public function delete(int $id): bool
     {
-        if (isset($this->tickets[$id]))
-            {
-                unset($this->tickets[$id]);
-                return true;
-            } else {
-                return false;
-            }
+        if (!isset($this->tickets[$id])) {
+            return false;
+        }
+
+        unset($this->tickets[$id]);
+
+        return true;
     }
-
 }
-
 ?>

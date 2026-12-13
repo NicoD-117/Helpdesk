@@ -7,63 +7,61 @@ use App\contrat\interfaceNotifiable;
 
 class Ticket implements interfaceNotifiable
 {
-    protected int $id;
+    protected ?int $id = null;
     protected string $titre;
     protected string $description;
     protected string $priorite;
     protected string $statut;
-    protected string $datecreation;
+    protected ?string $datecreation = null;
     private Utilisateur $createur;
     private ?Technicien $technicienAssigne = null;
     private array $listeCommentaires = [];
 
     public function __construct(
-        int $id,
         string $titre,
         string $description,
         string $priorite,
         //string $statut,
-        string $datecreation,
+        //string $datecreation,
         Utilisateur $createur
 
     ) {
-        $this->id = $id;
         $this->titre = $titre;
         $this->description = $description;
         $this->priorite = $priorite;
         $this->statut = "Ouvert";
-        $this->datecreation = $datecreation;
+        //$this->datecreation = $datecreation;
         $this->createur = $createur;
     }
 
     // Getteurs
 
-    public function getId(): int
+    public function getId(): ? int
     {
         return $this->id;
 
     }
-    public function getTitre()
+    public function getTitre(): string
     {
         return $this->titre;
 
     }
-    public function getDescription()
+    public function getDescription(): string
     {
         return $this->description;
 
     }
-    public function getPriorite()
+    public function getPriorite(): string
     {
         return $this->priorite;
 
     }
-    public function getStatut()
+    public function getStatut(): string
     {
         return $this->statut;
 
     }
-    public function getdateCreation()
+    public function getDateCreation(): ? string
     {
         return $this->datecreation;
 
@@ -83,7 +81,7 @@ class Ticket implements interfaceNotifiable
 
     // Setteurs
 
-    public function setId(int $id)
+    public function setId(int $id): void
     {
         $this->id = $id;
     }
@@ -91,7 +89,7 @@ class Ticket implements interfaceNotifiable
     {
         $this->titre = $titre;
     } */
-    public function setDescription(string $description)
+    public function setDescription(string $description): void
     {
         $this->description = $description;
     }
@@ -103,9 +101,9 @@ class Ticket implements interfaceNotifiable
     {
         $this->statut = $statut;
     } */
-    public function setDatecreation(string $datecreation)
+    public function setDatecreation(string $dateCreation): void
     {
-        $this->datecreation = $datecreation;
+        $this->datecreation = $dateCreation;
     }
 
 
@@ -121,15 +119,15 @@ class Ticket implements interfaceNotifiable
         echo "<table class='table-tickets'>";
 
         echo "<tr>";
-        echo "<td>" . htmlspecialchars($this->id) . "</td>";
-        echo "<td>" . htmlspecialchars($this->titre) . "</td>";
-        echo "<td>" . htmlspecialchars($this->description) . "</td>";
-        echo "<td>" . htmlspecialchars($this->priorite) . "</td>";
-        echo "<td>" . htmlspecialchars($this->statut) . "</td>";
-        echo "<td>" . htmlspecialchars($this->datecreation) . "</td>";
-        echo "<td>" . htmlspecialchars($this->createur->getNom()) . "</td>";
+        echo "<td>" . htmlspecialchars((string) $this->id, ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->titre, ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->description, ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->priorite, ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->statut, ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->datecreation ?? "", ENT_QUOTES, 'UTF-8') . "</td>";
+        echo "<td>" . htmlspecialchars($this->createur->getNom(), ENT_QUOTES, 'UTF-8') . "</td>";
         if (isset($this->technicienAssigne)) {
-            echo "<td>" . htmlspecialchars($this->technicienAssigne->getNom()) . "</td>";
+            echo "<td>" . htmlspecialchars($this->technicienAssigne->getNom(), ENT_QUOTES, 'UTF-8') . "</td>";
         } else {
             echo "<td> Technicien non assigné </td>";
         }
@@ -141,6 +139,11 @@ class Ticket implements interfaceNotifiable
     public function changerTitre(string $newTitre): void
     {
         $this->titre = $newTitre;
+    }
+
+    public function changerDescription(string $newDescription): void
+    {
+        $this->description = $newDescription;
     }
 
     public function changerPriorite(string $newPriorite): void
@@ -167,6 +170,7 @@ class Ticket implements interfaceNotifiable
         $statutAutorise = [
             "Ouvert",
             "En_cours",
+            "En_attente",
             "Fermé"
             ];
 
@@ -184,7 +188,7 @@ class Ticket implements interfaceNotifiable
         $this->statut = "Fermé";
     }
 
-    public function assignerA(Technicien $technicien)
+    public function assignerA(Technicien $technicien): void
     {
         $this->technicienAssigne = $technicien;
     }

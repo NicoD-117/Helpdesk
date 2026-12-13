@@ -16,8 +16,6 @@ class TicketService
     ) {
     }
 
-    private int $prochainId = 1;
-
     public function creerTicket(
         string $titre,
         string $description,
@@ -27,33 +25,37 @@ class TicketService
     {
         if(trim($titre) === '')
         {
-            throw new InvalidArgumentException (
-            " Titre invalide "
-            );
+            throw new InvalidArgumentException ("Titre invalide");
         }
 
-        if(trim($description) === '')
+        if(strlen(trim($description)) < 10)
         {
-            throw new InvalidArgumentException (
-            " Description invalide "
-            );
+            throw new InvalidArgumentException ("La description est trop courte");
+        }
+
+        $prioritesAutorisees = [
+            "basse",
+            "normale",
+            "haute",
+            "critique"
+        ];
+
+        if (!in_array($priorite, $prioritesAutorisees, true)) {
+            throw new InvalidArgumentException("Priorité invalide.");
         }
 
         $ticket = new Ticket(
-            $this->prochainId,
             $titre,
             $description,
             $priorite,
-            date("d-m-Y H:i:s"),
             $client
         );
 
-        $this->repository->save($ticket);
-        $this->prochainId++;
+        $this->repository->create($ticket);
         return $ticket;        
     }
 
-    public function getTicket(int $id): Ticket | null
+    public function getTicket(int $id): array
     {
 
     $idValide = $this->repository->findById($id);
@@ -76,14 +78,13 @@ class TicketService
     {
         $ticket = $this->getTicket($id);
 
-        if($ticket->getStatut() === "Fermé")
-        {
-            throw new TicketAlreadyClosedException (
-            " Ticket déjà fermé "
-            );
+        if ($ticket['status'] === "closed") {
+            throw new TicketAlreadyClosedException("Ticket déjà fermé.");
         }
-        $ticket->fermer();
-        $this->repository->save($ticket);
+
+        if (!$this->repository->close($id)) {
+            throw new TicketNotFoundException("Impossible de fermer le ticket.");
+        }
     }
 
     public function deleteTicket(int $id): bool

@@ -15,7 +15,6 @@ class Commentaire implements interfaceNotifiable
     //protected Utilisateur $createur ;
 
     public function __construct(
-        int $id,
         string $titre,
         string $description,
         string $datecreation,
@@ -23,7 +22,6 @@ class Commentaire implements interfaceNotifiable
         //Utilisateur $createur
 
     ) {
-        $this->id = $id;
         $this->titre = $titre;
         $this->description = $description;
         $this->datecreation = $datecreation;
@@ -33,7 +31,7 @@ class Commentaire implements interfaceNotifiable
 
     // Getteurs
 
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->id;
 

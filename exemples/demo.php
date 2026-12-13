@@ -36,7 +36,6 @@ function displayNotification(interfaceNotifiable $item): void
             "Ordinateur ne démarre plus",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "haute",
-            "10/05/2025",
             $client1
 
         );
@@ -46,7 +45,6 @@ function displayNotification(interfaceNotifiable $item): void
             "Problème de connexion Wi-Fi",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "normale",
-            "10/11/2026",
             $client1
 
         );
@@ -56,7 +54,6 @@ function displayNotification(interfaceNotifiable $item): void
             "Accès à la messagerie impossible",
             "Lorem ipsum dolor sit amet consectetur adipisicing elit.", 
             "critique",
-            "05/12/2026",
             $client1
 
         );

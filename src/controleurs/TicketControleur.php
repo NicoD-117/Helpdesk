@@ -5,8 +5,6 @@ namespace App\controleurs;
 use App\services\TicketService;
 use App\entite\Ticket;
 use App\entite\Client;
-use App\exceptions\TicketNotFoundException;
-use App\exceptions\TicketAlreadyClosedException;
 
 class TicketControleur
 {
@@ -20,17 +18,23 @@ class TicketControleur
         return $this->ticketService->getAllTickets();
     }
 
-    public function afficherDetail(int $id): Ticket
+    public function afficherDetail(int $id): array
     {
-        return $this->ticketService->getTicket($id);
+        $ticket = $this->ticketService->getTicket($id);
+
+        if ($ticket['user_id'] !== $_SESSION['user']['id']) {
+            throw new \RuntimeException("Accès interdit à ce ticket.");
+        }
+
+        return $ticket;
     }
     
     public function creerTicket(
-        string $titre,
-        string $description,
-        string $priorite,
-        Client $client
-    ): Ticket
+            string $titre,
+            string $description,
+            string $priorite,
+            Client $client
+        ): Ticket
     {
         return $this->ticketService->creerTicket($titre,$description,$priorite,$client);
     }

@@ -24,39 +24,14 @@ function displayNotification(interfaceNotifiable $item): void
 <main>
     <?php 
 
-    $depot = new DepotTicketMemoire();
-    $service = new TicketService($depot);
-    $controleur = new TicketControleur($service);
-
-    $client1 = $client1 = new Client(
-        1,
-        "Martin",
-        "Jean", 
-        "martin@jean.fr"
-    );
-
-    $ticket1 = $controleur->creerTicket(
-        "Écran noir au démarrage",
-        "wdnkjsdtwngjwrwdgtdgg",
-        "haute",
-        $client1
-    );
-
-    $ticket2 = $controleur->creerTicket(
-        "Problème de messagerie",
-        "gtxfjfuklhjbkihghdrtfyg",
-        "normale",
-        $client1
-    );
-
     echo " <br> ---------------------- <br>";
-    echo "Test : créer client + ticket + affichage <br>";
+    echo "Test : créer client + ticket <br>";
     
-    $listeTickets = $controleur->index();
     
-    echo "<pre>";
-    print_r($listeTickets);
-    echo "</pre>";
+
+
+
+    
     
     echo " <br> ---------------------- <br>";
     echo "Test : affichage ticket 1 <br>";

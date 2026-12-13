@@ -5,19 +5,17 @@ namespace App\entite;
 abstract class Utilisateur 
 {
 
-    protected int $id;
+    protected ?int $id = null;
     protected string $nom;
     protected string $prenom;
     protected string $email;
 
     public function __construct(
 
-        int $id,
         string $nom,
         string $prenom,
         string $email
     ) {
-        $this->id = $id;
         $this->nom = $nom;
         $this->prenom = $prenom;
         $this->email = $email;
@@ -25,7 +23,7 @@ abstract class Utilisateur
 
     // GETTEURS
 
-    public function getId(): int
+    public function getId(): ?int
     {
         return $this->id;
 
@@ -55,7 +53,10 @@ abstract class Utilisateur
 
     // SETTEURS
 
-
+    public function setId(int $id): void
+    {
+        $this->id = $id;
+    }
 
     public function afficheUtilisateur(): void
     {

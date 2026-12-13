@@ -7,14 +7,12 @@ class Technicien extends Utilisateur
     private string $specialite ;
 
     public function __construct (
-        int $id ,
         string $nom ,
         string $prenom ,
         string $email ,
         string $specialite
     ) {
         parent :: __construct (
-        $id ,
         $nom ,
         $prenom ,
         $email
